@@ -1,0 +1,208 @@
+/* Opening / Chapter 27 Intro Styles */
+.intro-chapter {
+  --bg-primary: #050508;
+  --bg-secondary: #0a0a12;
+  --text-primary: #faf5eb;
+  --text-secondary: #d4c8b0;
+  --text-muted: #8a7a60;
+  --accent-gold: #c9a040;
+  --accent-gold-light: #e8d490;
+}
+
+.intro-chapter .particles {
+  background: radial-gradient(ellipse at 30% 20%, rgba(201, 160, 64, 0.08) 0%, transparent 50%),
+              radial-gradient(ellipse at 70% 80%, rgba(201, 160, 64, 0.05) 0%, transparent 50%);
+}
+
+.intro-particle {
+  background: var(--accent-gold);
+  box-shadow: 0 0 10px var(--accent-gold), 0 0 20px var(--accent-gold);
+  animation: float-particle 20s linear infinite;
+}
+
+@keyframes float-particle {
+  0% {
+    transform: translateY(100vh) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) scale(1);
+    opacity: 0;
+  }
+}
+
+.intro-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 300;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto var(--space-xl);
+}
+
+.intro-title .line {
+  display: block;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.intro-title .line.visible {
+  animation: reveal-line 1s ease forwards;
+}
+
+@keyframes reveal-line {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.intro-date {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  text-align: center;
+  margin-bottom: var(--space-xl);
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.intro-date.visible {
+  animation: fade-up 1s ease forwards;
+}
+
+.intro-chapter-title {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 10vw, 7rem);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  text-align: center;
+  color: var(--accent-gold);
+  text-shadow: 0 0 60px rgba(201, 160, 64, 0.3);
+  margin-bottom: var(--space-md);
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.intro-chapter-title.visible {
+  animation: scale-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes scale-up {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.intro-subtext {
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  font-style: italic;
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: var(--space-3xl);
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.intro-subtext.visible {
+  animation: fade-up 1s ease 1.5s forwards;
+}
+
+@keyframes fade-up {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.intro-cta {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.intro-cta.visible {
+  animation: fade-up 1s ease 2s forwards;
+}
+
+.intro-cta .btn {
+  padding: var(--space-lg) var(--space-3xl);
+  font-size: 1.1rem;
+  border-radius: 2px;
+  background: linear-gradient(135deg, var(--accent-gold), #b89030);
+  box-shadow: 0 0 40px rgba(201, 160, 64, 0.3);
+}
+
+.intro-cta .btn:hover {
+  box-shadow: 0 0 60px rgba(201, 160, 64, 0.5);
+  transform: translateY(-4px) scale(1.02);
+}
+
+.intro-cta .btn:active {
+  transform: translateY(-2px) scale(0.98);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .intro-particle {
+    animation: none;
+    display: none;
+  }
+
+  .intro-title .line,
+  .intro-date,
+  .intro-chapter-title,
+  .intro-subtext,
+  .intro-cta {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+  .intro-chapter .chapter-content {
+    padding: var(--space-lg) var(--space-md);
+  }
+
+  .intro-cta .btn {
+    padding: var(--space-md) var(--space-xl);
+    font-size: 1rem;
+  }
+}
+.opening-cake {
+  position: relative;
+  z-index: 4;
+  flex: 0 0 auto;
+  width: clamp(150px, 19vw, 220px);
+  aspect-ratio: 6 / 5;
+  margin: 0 auto -12px;
+  filter: drop-shadow(0 10px 16px rgba(103, 68, 110, .2));
+  pointer-events: none;
+  animation: opening-cake-float 5.5s ease-in-out infinite;
+}
+.opening-cake svg { display: block; width: 100%; height: 100%; overflow: visible; }
+@keyframes opening-cake-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@media (max-width: 600px) {
+  .opening-cake { width: 146px; margin-bottom: -14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opening-cake { animation: none; }
+}

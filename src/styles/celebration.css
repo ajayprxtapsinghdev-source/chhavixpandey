@@ -1,0 +1,37 @@
+.celebration-backdrop { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: linear-gradient(135deg, #fbe8dc 0%, #f6e5fb 34%, #ddf5ec 68%, #fff2ca 100%); }
+.celebration-backdrop::before { content: ''; position: absolute; inset: -25%; background: radial-gradient(ellipse at 18% 25%, rgba(255, 176, 183, .82), transparent 35%), radial-gradient(ellipse at 72% 20%, rgba(178, 163, 255, .67), transparent 38%), radial-gradient(ellipse at 73% 78%, rgba(139, 221, 194, .76), transparent 38%), radial-gradient(ellipse at 24% 83%, rgba(255, 218, 145, .78), transparent 38%); background-size: 125% 125%; animation: pastel-drift 28s ease-in-out infinite alternate; }
+.celebration-backdrop::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(255, 252, 247, .18), rgba(255, 250, 245, .05) 58%, rgba(100, 67, 100, .12)); }
+.celebration-backdrop span { position: absolute; width: 34vw; aspect-ratio: 1; border-radius: 50%; filter: blur(55px); opacity: .24; animation: pastel-orbit 24s ease-in-out infinite alternate; background: #fff7d7; }
+.celebration-backdrop span:nth-child(1) { left: 3%; top: 20%; }
+.celebration-backdrop span:nth-child(2) { right: 0; top: 40%; background: #f6acd2; animation-delay: -8s; }
+.celebration-backdrop span:nth-child(3) { left: 36%; bottom: -30%; background: #90d8c3; animation-delay: -15s; }
+.intro-chapter, .final-chapter { --bg-primary: #faeff2; --text-primary: #39283f; --text-secondary: #55475a; --text-muted: #725d70; --accent-gold: #885a91; --accent-warm: #b75e85; }
+.intro-chapter .chapter-content, .final-chapter .chapter-content { font-family: 'Fredoka',sans-serif; }
+.intro-chapter :is(.intro-title,.intro-chapter-title,.intro-subtext,.intro-date) { font-family: 'Fredoka',sans-serif; }
+.intro-chapter .intro-chapter-title { font-weight: 600; letter-spacing: .035em; }
+.intro-chapter .chapter-content, .final-chapter .chapter-content { z-index: 4; }
+.intro-chapter .intro-title, .final-chapter .sequence-line { color: #382a42; text-shadow: 0 1px 18px rgba(255,255,255,.44); }
+.intro-chapter .intro-chapter-title, .final-chapter .final-chapter-title { color: #714e84; text-shadow: 0 8px 36px rgba(255,255,255,.72); }
+.intro-chapter .intro-date { color: #805d76; }
+.intro-chapter .intro-subtext, .final-chapter .final-subtext { color: #725c71; }
+.intro-chapter .intro-cta .btn-primary { border: 1px solid rgba(120,74,112,.35); border-radius: 999px !important; color: #fffaf4; background: linear-gradient(135deg,#bd6f92,#8766aa) !important; box-shadow: 0 12px 32px rgba(123,79,124,.27) !important; }
+.final-chapter .birthday-title { color: #704b7f; }
+.final-chapter :is(.sequence-line,.final-chapter-title,.final-subtext,.birthday-title) { font-family: 'Fredoka',sans-serif; }
+.final-chapter .final-chapter-title { font-weight: 600; letter-spacing: .035em; }
+.final-chapter .final-message-content { color: #4f4057; }
+.final-chapter .signature-name { color: #80597f; }
+.final-chapter .signature-line { background: linear-gradient(90deg, transparent, #b987a7); }
+.final-date { margin: -1.2rem auto 1rem; color: #80687e; font: 500 clamp(.9rem,2vw,1.08rem) 'Fredoka',sans-serif; letter-spacing: .2em; text-transform: uppercase; text-align: center; }
+.final-chapter .floating-hearts { display: none; }
+.birthday-balloons, .birthday-confetti { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.birthday-balloon { position: absolute; bottom: -28vh; left: var(--left); width: var(--width); height: calc(var(--width) * 1.28); border-radius: 50% 50% 46% 46%; opacity: 0; background: radial-gradient(ellipse at 29% 25%, rgba(255,255,255,.92), rgba(255,255,255,.2) 10%, transparent 23%), radial-gradient(ellipse at 36% 30%, rgba(255,255,255,.48), transparent 45%), var(--balloon-color); box-shadow: inset -9px -12px 20px rgba(59,31,64,.12), 0 12px 25px rgba(71,44,73,.12); animation: balloon-rise var(--duration) ease-in var(--delay) both; }
+.birthday-balloon::before { content: ''; position: absolute; width: 13%; height: 8%; bottom: -3%; left: 44%; background: var(--balloon-color); clip-path: polygon(0 0,100% 0,50% 100%); }
+.birthday-balloon::after { content: ''; position: absolute; left: 50%; top: 104%; height: calc(var(--width) * 1.4); border-left: 1px solid rgba(85,67,84,.38); transform-origin: top; animation: string-sway 3s ease-in-out infinite alternate; }
+.birthday-confetti-piece { position: absolute; left: 50%; top: 43%; width: 8px; height: 13px; border-radius: 2px; background: var(--confetti-color); opacity: 0; animation: confetti-fall 2.8s cubic-bezier(.14,.7,.45,1) var(--confetti-delay) both; }
+@keyframes pastel-drift { from { transform: translate3d(-2%,1%,0) rotate(-3deg) scale(1); } to { transform: translate3d(2%,-1%,0) rotate(3deg) scale(1.08); } }
+@keyframes pastel-orbit { from { transform: translate3d(-5%,0,0) scale(.9); } to { transform: translate3d(8%,-8%,0) scale(1.12); } }
+@keyframes balloon-rise { 0% { opacity: 0; transform: translate3d(0,0,0) rotate(-8deg); } 12% { opacity: .84; } 100% { opacity: .56; transform: translate3d(5vw,-145vh,0) rotate(9deg); } }
+@keyframes string-sway { to { transform: rotate(8deg); } }
+@keyframes confetti-fall { 0% { opacity: 0; transform: translate3d(0,0,0) rotate(0); } 12% { opacity: 1; } 100% { opacity: 0; transform: translate3d(var(--confetti-x),var(--confetti-y),0) rotate(var(--confetti-turn)); } }
+@media (max-width: 700px) { .celebration-backdrop span { width: 60vw; filter: blur(38px); } .intro-chapter .chapter-content { text-shadow: 0 1px 12px rgba(255,255,255,.6); } .birthday-balloon { width: calc(var(--width) * .75); height: calc(var(--width) * .96); } }
+@media (prefers-reduced-motion: reduce) { .celebration-backdrop::before, .celebration-backdrop span { animation: none; } .birthday-balloon, .birthday-balloon::after { animation: none; opacity: .28; } .birthday-balloon { bottom: 7vh; } .birthday-confetti-piece { display: none; } }

@@ -1,0 +1,44 @@
+.chapter-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-position: center;
+  background-size: cover;
+  transform: scale(1.025);
+  animation: background-arrive 1.2s ease-out both;
+}
+.chapter-background::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 7, 12, .48), rgba(7, 7, 12, .58)), radial-gradient(ellipse at center, transparent 15%, rgba(4, 5, 9, .32) 100%);
+}
+.chapter-atmosphere { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.chapter-content { z-index: 4; }
+.chapter-indicator, .chapter-title-overlay { z-index: 5 !important; }
+.chapter-atmosphere-wizarding { background: radial-gradient(ellipse at 50% 42%, rgba(237, 185, 90, .13), transparent 42%); }
+.letter-container { position: relative; z-index: 4; }
+.chapter-atmosphere-jjk { background: radial-gradient(ellipse at 50% 45%, rgba(83, 95, 255, .16), transparent 34%); }
+.r3f-atmosphere { position: absolute; z-index: 2; pointer-events: none; }
+.r3f-atmosphere canvas { display: block; pointer-events: none; }
+.r3f-letter { width: min(52vw, 600px); height: min(55vh, 500px); top: 13%; left: 50%; transform: translateX(-50%); opacity: .67; }
+.r3f-core { inset: 0; opacity: .7; }
+.r3f-core.charged { opacity: .95; }
+.jjk-chapter .detection-screen { position: relative; z-index: 4; }
+.jjk-chapter .energy-field { z-index: 2; }
+.chapter-atmosphere-walkingdead { background: linear-gradient(180deg, rgba(13, 10, 8, .05), rgba(14, 8, 6, .32)); }
+.survival-fog { position: absolute; inset: 30% -20% 0; background: linear-gradient(90deg, transparent, rgba(190, 177, 150, .13), transparent); filter: blur(30px); transform: translateX(-30%); animation: fog-cross 24s ease-in-out infinite alternate; }
+.survival-fog-two { inset: 55% -20% -15%; opacity: .55; animation-duration: 32s; animation-direction: alternate-reverse; }
+.walkingdead-chapter .chapter-content { position: relative; }
+.wizarding-chapter .parchment-bg { background: linear-gradient(135deg, rgba(26, 18, 8, .12), rgba(42, 30, 16, .18), rgba(26, 18, 8, .12)); }
+.wizarding-chapter .particles, .jjk-chapter .particles, .walkingdead-chapter .particles { z-index: 3; }
+.energy-flash { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: rgba(224, 218, 255, .38); animation: energy-flash-out .55s ease-out forwards; }
+.jjk-chapter.energy-burst { animation: energy-impact .45s ease-out; }
+.walkingdead-chapter .crt-overlay { z-index: 3; }
+.film-grain { z-index: 3; }
+@keyframes background-arrive { from { opacity: .3; transform: scale(1.07); } to { opacity: 1; transform: scale(1.025); } }
+@keyframes fog-cross { from { translate: -9% 0; } to { translate: 12% -4%; } }
+@keyframes energy-flash-out { from { opacity: .9; } to { opacity: 0; } }
+@keyframes energy-impact { 20% { translate: -3px 0; } 45% { translate: 3px 1px; } 70% { translate: -1px 0; } }
+@media (max-width: 700px) { .r3f-letter { width: 76vw; height: 34vh; top: 4%; opacity: .43; } .r3f-core { inset: 0; opacity: .42; } .chapter-background { background-position: 56% center; } }
+@media (prefers-reduced-motion: reduce) { .chapter-background, .survival-fog { animation: none; } .r3f-atmosphere { opacity: .28; } }
