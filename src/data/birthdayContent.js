@@ -95,16 +95,15 @@ const birthdayContent = {
           "Jujutsu Kaisen",
           "The Walking Dead",
           "Books (especially non-fiction)",
-          "ADD MORE HERE"
         ]
       },
       {
         id: "survived",
         title: "THINGS YOU'VE SURVIVED",
         items: [
-          "ADD SOMETHING SHE SURVIVED",
-          "ADD SOMETHING SHE SURVIVED",
-          "ADD SOMETHING SHE SURVIVED"
+          "TOXICITY",
+          "DRAMA",
+          "OPINIONS",
         ]
       },
       {
