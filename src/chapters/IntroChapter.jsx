@@ -1,11 +1,13 @@
 import { useState, useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import birthdayContent from '../data/birthdayContent';
 import CelebrationBackdrop from '../components/birthday/CelebrationBackdrop';
+import landingImage from '../assets/landing.png';
 import '../styles/intro.css';
 import '../styles/global.css';
 
 const IntroChapter = ({ onBegin }) => {
+  const reduceMotion = useReducedMotion();
   const [visibleLines, setVisibleLines] = useState([]);
   const [showDate, setShowDate] = useState(false);
   const [showChapterTitle, setShowChapterTitle] = useState(false);
@@ -85,7 +87,16 @@ const IntroChapter = ({ onBegin }) => {
             <circle cx="55" cy="99" r="2" fill="#f6d17e" /><circle cx="124" cy="104" r="2" fill="#f6d17e" /><circle cx="67" cy="114" r="1.6" fill="#f6d17e" /><circle cx="113" cy="94" r="1.6" fill="#f6d17e" />
           </svg>
         </div>
-        <motion.div
+        <motion.img
+          className="opening-illustration"
+          src={landingImage}
+          alt=""
+          aria-hidden="true"
+          initial={reduceMotion ? false : { opacity: 0, y: 8, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.7, delay: 0.2, ease: 'easeOut' }}
+        />
+        {/* <motion.div
           className="intro-text-sequence"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -109,7 +120,7 @@ const IntroChapter = ({ onBegin }) => {
               {line}
             </motion.p>
           ))}
-        </motion.div>
+        </motion.div> */}
 
         <motion.div
           className="intro-date"

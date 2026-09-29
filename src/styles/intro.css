@@ -206,3 +206,18 @@
 @media (prefers-reduced-motion: reduce) {
   .opening-cake { animation: none; }
 }
+
+.opening-illustration {
+  display: block;
+  position: relative;
+  z-index: 4;
+  flex: 0 0 auto;
+  width: clamp(124px, 15vw, 176px);
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
+  pointer-events: none;
+}
+@media (max-width: 600px) {
+  .opening-illustration { width: clamp(104px, 30vw, 138px); }
+}
